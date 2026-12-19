@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>the little brown shop ♡</title>
+<style>
+:root{--dark:#493126;--mocha:#795744;--latte:#b99579;--milk:#ddc8b2;--cream:#f7f0e8;--white:#fffaf5}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--dark);font-family:Verdana,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;background-image:radial-gradient(var(--mocha) .7px,transparent .7px);background-size:13px 13px}
+.wrap{max-width:980px;margin:auto;padding:24px 16px 60px;position:relative}
+.hero{text-align:center;padding:34px 18px 28px;border:1px solid var(--milk);border-radius:25px;background:linear-gradient(135deg,#fffaf5,#ead9c8);box-shadow:0 10px 28px #49312612}
+.kicker{letter-spacing:4px;font-size:10px;color:var(--mocha)}h1{font-family:Georgia,serif;font-size:clamp(34px,8vw,62px);font-weight:normal;margin:13px 0 8px;letter-spacing:-2px}
+.subtitle{font-size:13px;color:#876b57}.spark{font-size:22px;color:var(--mocha)}
+.pill{display:inline-block;margin-top:15px;padding:9px 18px;border-radius:30px;background:var(--dark);color:#fff8f0;font-size:11px;letter-spacing:1px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 2px 16px}.sectionhead h2{font:normal 25px Georgia,serif;margin:0}
+button{cursor:pointer;border:0;font-weight:bold}.add{background:var(--mocha);color:white;border-radius:30px;padding:11px 16px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:17px}
+.card{background:var(--white);border:1px solid #e6d6c7;border-radius:18px;padding:11px;box-shadow:0 7px 20px #4931260c}
+.photo{height:190px;border-radius:13px;background:linear-gradient(145deg,#ead9c8,#f8f0e7);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#987a64;font-size:13px}
+.photo img{width:100%;height:100%;object-fit:cover}.info{padding:12px 3px 3px}.name{font:normal 18px Georgia,serif;margin:0 0 7px}.price{font-size:13px;color:var(--mocha);font-weight:bold;margin-bottom:12px}
+.buy{display:block;text-align:center;text-decoration:none;background:linear-gradient(110deg,#795744,#493126);color:white;padding:11px;border-radius:30px;font-size:11px;letter-spacing:1px}
+.actions{display:flex;gap:7px;margin-top:9px}.actions button{flex:1;padding:8px;border-radius:20px;background:#eee1d5;color:var(--dark);font-size:11px}
+.empty{text-align:center;padding:35px 15px;border:1px dashed var(--latte);border-radius:18px;color:#876b57;background:#fffaf580}
+footer{text-align:center;margin-top:34px;font:14px Georgia,serif;color:var(--mocha)}
+dialog{border:1px solid var(--milk);border-radius:20px;max-width:440px;width:calc(100% - 28px);padding:22px;background:var(--white);color:var(--dark)}
+dialog::backdrop{background:#2b1b14a8}dialog h3{font:normal 24px Georgia,serif;margin:0 0 16px}
+label{display:block;font-size:12px;margin:12px 0 5px;color:var(--mocha)}
+input{width:100%;padding:12px;border:1px solid var(--milk);border-radius:10px;background:#fffdf9;font:14px Arial;color:var(--dark)}
+.formbuttons{display:flex;gap:9px;margin-top:18px}.formbuttons button{flex:1;padding:12px;border-radius:24px;background:var(--dark);color:white}.formbuttons .cancel{background:#eadfd4;color:var(--dark)}
+.note{font-size:11px;color:#987a64;line-height:1.6;margin-top:12px}
+@media(max-width:480px){.wrap{padding:14px 12px 40px}.photo{height:165px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:8px}.name{font-size:16px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="spark">✧ ⋆ ˚｡⋆୨୧˚ ⋆｡˚ ⋆ ✧</div>
+    <div class="kicker">A LITTLE CORNER OF GOOD FINDS</div>
+    <h1>the little<br>brown shop ♡</h1>
+    <div class="subtitle">cute finds, lovely things & little happiness</div>
+    <div class="pill">✦ HAPPY SHOPPING ✦</div>
+  </header>
+  <div class="sectionhead">
+    <h2>our lovely picks ♡</h2>
+    <button class="add" id="addBtn">＋ Add product</button>
+  </div>
+  <section id="products" class="grid"></section>
+  <footer>made with love & a little bit of mocha ☕<br><span style="font-size:11px">♡ thank you for stopping by ♡</span></footer>
+</main>
+<dialog id="editor">
+  <form id="productForm">
+    <h3 id="formTitle">Add a lovely find ♡</h3>
+    <input type="hidden" id="productId">
+    <label for="productName">Nama produk</label><input id="productName" required placeholder="Contoh: cute daily bag">
+    <label for="productPrice">Harga</label><input id="productPrice" placeholder="Contoh: Rp45.000">
+    <label for="productImage">URL foto produk (opsional)</label><input id="productImage" type="url" placeholder="https://...">
+    <label for="productLink">Link pembelian</label><input id="productLink" type="url" required placeholder="https://...">
+    <div class="formbuttons"><button type="button" class="cancel" id="cancelBtn">Cancel</button><button type="submit">Save ♡</button></div>
+    <p class="note">Tips: gunakan link foto yang bisa dibuka publik. Produk dan perubahan tersimpan di browser/perangkat ini.</p>
+  </form>
+</dialog>
+<script>
+const KEY='littleBrownShopProducts_v1';
+let products=JSON.parse(localStorage.getItem(KEY)||'[]');
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(products));render()}
+function safeUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:'#'}catch{return '#'}}
+function render(){
+ const root=$('products');root.innerHTML='';
+ if(!products.length){root.innerHTML='<div class="empty" style="grid-column:1/-1">♡ Your lovely finds will appear here ♡<br><small>Tap “Add product” to add your first product.</small></div>';return}
+ products.forEach(p=>{
+  const card=document.createElement('article');card.className='card';
+  const photo=document.createElement('div');photo.className='photo';
+  if(p.image){const img=document.createElement('img');img.src=safeUrl(p.image);img.alt=p.name;img.onerror=()=>{photo.textContent='♡ product photo ♡'};photo.append(img)}else photo.textContent='♡ product photo ♡';
+  const info=document.createElement('div');info.className='info';
+  const name=document.createElement('p');name.className='name';name.textContent=p.name;
+  const price=document.createElement('div');price.className='price';price.textContent=p.price||'check the price';
+  const buy=document.createElement('a');buy.className='buy';buy.href=safeUrl(p.link);buy.target='_blank';buy.rel='noopener';buy.textContent='♡ BUY NOW ♡';
+  const actions=document.createElement('div');actions.className='actions';
+  const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>openEditor(p.id);
+  const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(confirm('Hapus produk ini?')){products=products.filter(x=>x.id!==p.id);save()}};
+  actions.append(edit,del);info.append(name,price,buy,actions);card.append(photo,info);root.append(card);
+ });
+}
+function openEditor(id){
+ const p=products.find(x=>x.id===id);
+ $('formTitle').textContent=p?'Edit your lovely find ♡':'Add a lovely find ♡';
+ $('productId').value=p?.id||'';$('productName').value=p?.name||'';$('productPrice').value=p?.price||'';
+ $('productImage').value=p?.image||'';$('productLink').value=p?.link||'';$('editor').showModal();
+}
+$('addBtn').onclick=()=>openEditor();$('cancelBtn').onclick=()=>$('editor').close();
+$('productForm').onsubmit=e=>{
+ e.preventDefault();const id=$('productId').value;
+ const item={id:id||String(Date.now()),name:$('productName').value.trim(),price:$('productPrice').value.trim(),image:$('productImage').value.trim(),link:safeUrl($('productLink').value.trim())};
+ if(item.link==='#'){alert('Masukkan link pembelian yang valid (https://...)');return}
+ if(id)products=products.map(p=>p.id===id?item:p);else products.push(item);
+ save();$('editor').close();
+};
+render();
+</script>
+</body></html>
